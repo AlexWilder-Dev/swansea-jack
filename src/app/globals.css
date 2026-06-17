@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------ *
+ * The Swansea Jack — design tokens
+ * Brand is a HARD RULE: Swansea white / black / gold ONLY.
+ * No Cardiff blue, no dominant red. The amber LIVE pulse is the one
+ * sanctioned warm-amber accent (functional, not decorative).
+ * ------------------------------------------------------------------ */
+@theme {
+  /* Colour ---------------------------------------------------------- */
+  --color-swans-white: #f7f7f4; /* base — "the kit" */
+  --color-terrace: #15130f; /* near-black charcoal ink */
+  --color-terrace-800: #211e18; /* raised charcoal surface */
+  --color-gold: #c8a24b; /* signature accent — used with restraint */
+  --color-gold-bright: #e0bd6a; /* gold for text on dark (AA on charcoal) */
+  --color-steel: #5a5e63; /* secondary text / hairlines */
+  --color-steel-200: #d7d6d0; /* light hairlines on white */
+  --color-live: #e2a21b; /* functional amber — "showing live now" */
+
+  /* Typography ------------------------------------------------------ */
+  --font-display: var(--font-anton), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  /* Motion ---------------------------------------------------------- */
+  --ease-terrace: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base ------------------------------------------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: var(--color-swans-white);
+  --foreground: var(--color-terrace);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  border-color: var(--color-steel-200);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* Tabular figures for fixtures, kickoffs, prices, scorelines. */
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Matchday-poster display headline treatment. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+
+/* Accessible skip link — visible on focus only. */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+/* Consistent, visible keyboard focus across the app. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-live);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Motion: one considered page-load reveal + a subtle LIVE pulse.
+ * All of it is disabled under prefers-reduced-motion.
+ * ------------------------------------------------------------------ */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-live) 70%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-live) 0%, transparent);
+  }
+}
+
+.reveal {
+  animation: reveal-up 0.7s var(--ease-terrace) both;
+}
+.reveal-delay-1 {
+  animation-delay: 0.08s;
+}
+.reveal-delay-2 {
+  animation-delay: 0.16s;
+}
+.reveal-delay-3 {
+  animation-delay: 0.24s;
+}
+
+.live-dot {
+  animation: live-pulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
