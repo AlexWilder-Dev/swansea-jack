@@ -28,6 +28,16 @@ source of truth; this tracks decisions and progress.
       Both bilingual, demo/visual, mocked backends. Build green.
 - [ ] Phase 6 — SEO, schema, a11y, performance, handover. 🚦 GATE.
 
+## 🚀 Deployment (demo)
+- **Live (GitHub Pages):** https://alexwilder-dev.github.io/swansea-jack/
+- **Repo:** https://github.com/AlexWilder-Dev/swansea-jack
+- Static export (`output: "export"`, `GH_PAGES=true` sets `basePath=/swansea-jack`). The `main`
+  branch holds source; the `gh-pages` branch holds the built `out/` (Pages source = `gh-pages` `/`).
+- To redeploy: `GH_PAGES=true npm run build`, then push `out/` to `gh-pages`.
+- Static-host adaptations: middleware (`proxy.ts`) removed (not supported by export); `/` → `/en/`
+  via `public/index.html` redirect; `public/.nojekyll`; home hero forced to the matchday demo state.
+  These are demo-deploy choices — a Node/Vercel host would restore middleware + data-driven hero.
+
 ## ✅ Decisions — CONFIRMED by client (2026-06-17)
 1. **Commerce = Shopify** (recommended). Small catalogue (merch + Golden Boy lager) via Buy Buttons
    / headless; Shopify owns tax/fulfilment/payments. **Build at Phase 5 only — no commerce in
